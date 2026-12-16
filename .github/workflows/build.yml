@@ -1,0 +1,37 @@
+
+name: Food Delivery CI Pipeline
+
+on:
+  push:
+    branches: [main]
+
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Verify Application Files
+        run: |
+          test -f index.html
+          test -f style.css
+          test -f script.js
+          echo "All application files verified"
+
+      - name: Generate Build Artifact
+        run: |
+          mkdir -p build
+          cp index.html style.css script.js build/
+          cd build
+          zip -r ../Food-Delivery-App.zip .
+
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Food-Delivery-Build
+          path: Food-Delivery-App.zip
+          retention-days: 7
