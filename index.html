@@ -1,55 +1,69 @@
+
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Food Delivery Application</title>
-  <style>
-     body {
-        font-family: Arial;
-        background-color: #f2f2f2;
-        text-align: center;
-     }
+    <title>Food Delivery Application</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            text-align: center;
+        }
 
-     h1 {
-       color: darkgreen;
-     }
+        h1 {
+            color: darkgreen;
+        }
 
-     .food {
-        background: white;
-        margin: 20px auto;
-        padding: 20px;
-        width: 300px;
-        border-radius: 10px;
-     }
+        .food {
+            background: white;
+            margin: 20px auto;
+            padding: 20px;
+            width: 300px;
+            border-radius: 10px;
+        }
 
-    button {
-       background: green;
-       color: white;
-       padding: 10px;
-       border: none;
-    }
-  </style>
+        button {
+            background: green;
+            color: white;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
 </head>
+
 <body>
 
-  <h1>Food Delivery Application</h1>
+    <h1>Food Delivery Application</h1>
 
-  <div class="food">
-    <h2>Pizza</h2>
-    <p>Price: Rs. 250</p>
-    <button>Order Now</button>
-  </div>
+    <div class="food">
+        <h2>Pizza</h2>
+        <p>Price: Rs. 250</p>
+        <button onclick="alert('Pizza ordered successfully!')">
+            Order Now
+        </button>
+    </div>
 
-  <div class="food">
-    <h2>Burger</h2>
-    <p>Price: Rs. 120</p>
-    <button>Order Now</button>
-  </div>
+    <div class="food">
+        <h2>Burger</h2>
+        <p>Price: Rs. 120</p>
+        <button onclick="alert('Burger ordered successfully!')">
+            Order Now
+        </button>
+    </div>
 
-  <div class="food">
-    <h2>Biriyani</h2>
-    <p>Price: Rs. 180</p>
+    <div class="food">
+        <h2>Biriyani</h2>
+        <p>Price: Rs. 180</p>
+        <button onclick="alert('Biriyani ordered successfully!')">
+            Order Now
+        </button>
+    </div>
+    <div class="food">
+    <h2>Chicken Noodles</h2>
+    <p>Price: Rs. 150</p>
     <button>Order Now</button>
-  </div>
+</div>
 
 </body>
 </html>
