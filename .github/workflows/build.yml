@@ -1,37 +1,47 @@
 
-name: Food Delivery CI Pipeline
+name: Food Delivery Build Artifact
 
 on:
   push:
-    branches: [main]
-
+    branches:
+      - main
   workflow_dispatch:
 
 jobs:
   build:
+    name: Build and Upload Artifact
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout Source Code
         uses: actions/checkout@v4
 
-      - name: Verify Application Files
+      - name: Verify Project Files
         run: |
+          echo "Checking Food Delivery App files..."
+          ls -la
           test -f index.html
           test -f style.css
           test -f script.js
-          echo "All application files verified"
+          echo "All required files are available."
 
-      - name: Generate Build Artifact
+      - name: Create Build Directory
         run: |
           mkdir -p build
           cp index.html style.css script.js build/
+          echo "Build directory created successfully."
+
+      - name: Package Build Files
+        run: |
           cd build
-          zip -r ../Food-Delivery-App.zip .
+          zip -r ../Food-Delivery-Build.zip .
+          cd ..
+          ls -lh Food-Delivery-Build.zip
 
       - name: Upload Build Artifact
         uses: actions/upload-artifact@v4
         with:
           name: Food-Delivery-Build
-          path: Food-Delivery-App.zip
+          path: Food-Delivery-Build.zip
+          if-no-files-found: error
           retention-days: 7
